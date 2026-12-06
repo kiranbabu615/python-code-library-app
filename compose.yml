@@ -22,7 +22,7 @@ services:
     
 
   book_service:
-    image: skiran9381/library:book_image
+    image: kiran9381/library:book_image
     deploy:
       replicas: 1
     ports:
