@@ -1,15 +1,15 @@
----
+
 services:
   db:
-  image: kiran9381/library:database_image
-  deploy:
-    replicas: 1
-  ports:
-    - "3306:3306"
-  networks:
-    mynetwork:
-      aliases:
-        - db
+    image: kiran9381/library:database_image
+    deploy:
+      replicas: 1
+    ports:
+      - "3306:3306"
+    networks:
+      mynetwork:
+        aliases:
+          - db
 
   auth_service:
     image: kiran9381/library:auth_image
@@ -18,10 +18,11 @@ services:
     ports:
       - "5001:5001"
     networks:
-      - mynetwork
+      mynetwork:
+        aliases:
+          - auth_service
     depends_on:
       - db
-    
 
   book_service:
     image: kiran9381/library:book_image
@@ -30,9 +31,12 @@ services:
     ports:
       - "5002:5002"
     networks:
-      - mynetwork
+      mynetwork:
+        aliases:
+          - book_service
     depends_on:
       - db
+
   borrow_service:
     image: kiran9381/library:borrow_image
     deploy:
@@ -40,7 +44,9 @@ services:
     ports:
       - "5003:5003"
     networks:
-      - mynetwork
+      mynetwork:
+        aliases:
+          - borrow_service
     depends_on:
       - db
 
@@ -51,7 +57,9 @@ services:
     ports:
       - "5000:5000"
     networks:
-      - mynetwork
+      mynetwork:
+        aliases:
+          - frontend
     depends_on:
       - auth_service
       - book_service
