@@ -1,13 +1,15 @@
 ---
 services:
   db:
-    image: kiran9381/library:database_image
-    deploy:
-      replicas: 1
-    ports:
-      - "3306:3306"
-    networks:
-      - mynetwork
+  image: kiran9381/library:database_image
+  deploy:
+    replicas: 1
+  ports:
+    - "3306:3306"
+  networks:
+    mynetwork:
+      aliases:
+        - db
 
   auth_service:
     image: kiran9381/library:auth_image
